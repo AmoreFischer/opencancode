@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>报告标题（改我）</title>
 <!-- ============================================================
-  报告模板 v1.1（2026-09-15 定稿，替代 v1.0；v1.0 备份见同目录）
+  报告模板 v1.2（2026-11-29；v1.1→v1.2 修复：目录抽屉规则从 760 断点提到 1100 断点，消除
+    760-1100px 区间「☰ 目录」点击无反应的缺口；v1.1 备份=同目录 REPORT-v1.1-backup-20261129.html；
+    v1.1 定稿 2026-09-15，v1.0 备份同目录）
   规格（铁律「报告输出规范」v1.1）：
     ① 响应式三态：≥1100 桌面（侧栏导航+正文）· 760-1100 两栏（侧栏入抽屉）
       · <760 手机单栏文档流（100dvh / text-size-adjust / 表格代码块横滚 / 44px 回顶+安全区）
@@ -113,6 +115,11 @@
   @media (max-width:1100px){
     #side{display:none}
     #tocBtn{display:inline-flex}
+    /* 抽屉（v1.2 修复：原误置于 760 断点，致 760-1100px 区间点「☰ 目录」无反应） */
+    #side{display:flex;position:fixed;top:0;left:0;bottom:0;width:min(80vw,300px);transform:translateX(-105%);transition:transform .25s var(--ease);z-index:70;box-shadow:10px 0 30px rgba(0,0,0,.30);border-right:none}
+    body.toc-open #side{transform:translateX(0)}
+    #tocBackdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s var(--ease);z-index:65}
+    body.toc-open #tocBackdrop{opacity:1;pointer-events:auto}
   }
   @media (max-width:760px){
     body{height:auto;overflow:visible;display:block}
@@ -122,10 +129,6 @@
     .col{padding:16px 14px 70px}
     #doc h2{font-size:18px;scroll-margin-top:60px}
     #doc h3{scroll-margin-top:60px}
-    #side{display:flex;position:fixed;top:0;left:0;bottom:0;width:min(80vw,300px);transform:translateX(-105%);transition:transform .25s var(--ease);z-index:70;box-shadow:10px 0 30px rgba(0,0,0,.30);border-right:none}
-    body.toc-open #side{transform:translateX(0)}
-    #tocBackdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s var(--ease);z-index:65}
-    body.toc-open #tocBackdrop{opacity:1;pointer-events:auto}
     #backTop{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px}
     /* ⑧ 移动端元信息：折叠 ℹ️ 条（桌面此块隐藏，元信息在侧栏） */
     .m-meta{display:block;background:var(--l1);border:.5px solid var(--bd2);border-radius:12px;box-shadow:var(--shadow-panel);padding:13px 16px;margin-bottom:16px;font-size:13px}
